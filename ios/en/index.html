@@ -244,7 +244,8 @@
       <p>
         Any signed-in player who knows the room code can see this information while the room exists, including
         your opponent. You share room links yourself, using your device’s share function. Rooms are temporary:
-        they are removed when the host leaves or closes them, and inactive rooms are removed by a periodic cleanup.
+        while a room is in the lobby, it is removed when the host leaves; a room whose race has started stays until
+        it is removed by a daily automatic cleanup of inactive rooms.
       </p>
       <p>Races against the built-in solver run entirely on your device; nothing is sent to the server.</p>
 
@@ -273,8 +274,8 @@
         <li>
           Delete your account in Settings → Account &amp; Sync → Delete account. This deletes your synchronized data
           in Cloud Firestore, your leaderboard profile and entries, and your sign-in account, and clears local data
-          on that device. Records in race rooms are not removed by this step; they are removed when the room is
-          closed or cleaned up.
+          on that device. Records in race rooms are not removed by this step; they are removed together with the
+          room (section 6).
         </li>
         <li>Remove local data by deleting the App or clearing its data.</li>
         <li>You can also contact us to request access to or deletion of your data.</li>
