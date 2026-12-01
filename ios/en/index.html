@@ -165,156 +165,145 @@
       <p class="meta">
         App: <strong>Caesar Puzzle Calendar</strong><br />
         Platform: <strong>iOS</strong><br />
-        Developer: <strong>Anton Ombodi</strong><br />
-        Last updated: <strong>October 26, 2026</strong>
+        Provided by: <strong>Anton Ombodi</strong><br />
+        Last updated: <strong>December 1, 2026</strong>
       </p>
 
       <p>
-        This Privacy Policy explains how the mobile application
-        <strong>Caesar Puzzle Calendar</strong> ("the App") provided by
-        <strong>Anton Ombodi</strong> ("we", "us", or "our") handles user data.
-        By using the App, you agree to the practices described in this Privacy Policy.
+        This Privacy Policy explains how the application <strong>Caesar Puzzle Calendar</strong> ("the App")
+        provided by <strong>Anton Ombodi</strong> ("we", "us", or "our") handles user data.
       </p>
 
       <h2>1. Overview</h2>
       <p>
-        Caesar Puzzle Calendar can be used as a local offline puzzle game.
-        Some features, such as account-based synchronization across devices,
-        are optional and require signing in.
+        Caesar Puzzle Calendar is a daily puzzle game. You can play it, including races against the built-in
+        solver, without an account. Signing in is optional; it enables cloud synchronization, leaderboards and
+        online races with other players.
       </p>
       <p>
-        We do not use advertising SDKs, and we do not use analytics or tracking
-        services to profile users or measure behavior for marketing purposes.
+        The App contains no advertising, no third-party analytics or tracking, and no crash reporting tools.
+        Your data is not used for advertising and is not sold.
       </p>
 
-      <h2>2. Data We May Process</h2>
-      <p>The data processed by the App depends on how you use it.</p>
+      <h2>2. Without an Account</h2>
       <ul>
+        <li>Puzzle sessions, move history, solutions found, help used and settings are stored only on your device.</li>
         <li>
-          <strong>Without signing in:</strong> the App may store gameplay progress,
-          puzzle history, and settings locally on your device.
-        </li>
-        <li>
-          <strong>When you choose to sign in:</strong> the App may process account
-          and synchronization data needed to support cross-device functionality.
+          To protect our cloud services from abuse, the App uses Firebase App Check, which asks the platform to
+          confirm that requests come from a genuine copy of the App (Apple App Attest / DeviceCheck in the iOS app, reCAPTCHA Enterprise in the web version). These services may process
+          technical device and request information under their own privacy policies.
         </li>
       </ul>
 
-      <h2>3. Authentication</h2>
-      <p>The App offers optional sign-in using Apple and Google accounts.</p>
+      <h2>3. Signing In</h2>
       <p>
-        If you choose to sign in, we may receive basic account information from the
-        authentication provider, such as:
+        You can sign in with Apple or Google. Authentication is handled by Firebase Authentication (Google). Depending on the provider and
+        your choices, we receive:
       </p>
       <ul>
-        <li>A unique user identifier</li>
-        <li>Email address, if provided by the sign-in provider</li>
-        <li>Display name, if available</li>
+        <li>A unique account identifier (UID)</li>
+        <li>Your email address, or an Apple private relay address if you chose to hide it</li>
+        <li>Your name, if the provider shares it</li>
+        <li>A profile photo address (Google), shown only to you in the App</li>
       </ul>
-      <p>This information is used solely to:</p>
+      <p>
+        We use this data to sign you in, to link your game data to your account and, only if you turn it on,
+        to show a short form of your name to other players (sections 5 and 6).
+      </p>
+
+      <h2>4. Cloud Synchronization</h2>
+      <p>
+        When you are signed in, your sessions, puzzle configurations, solutions found, solution counts and the
+        times you first used help are stored in Cloud Firestore (Firebase) under your UID, together with technical
+        timestamps. This data is private: only your account can read or change it. It is used to restore your
+        progress and keep it in sync across your devices and the web version.
+      </p>
+
+      <h2>5. Leaderboards (Optional, Off by Default)</h2>
+      <p>If you turn on “Show in leaderboards”, the App publishes a public profile and leaderboard entries:</p>
       <ul>
-        <li>Authenticate your account</li>
-        <li>Enable synchronization across devices</li>
-        <li>Associate your gameplay data with your account</li>
+        <li>
+          A nickname — generated from your UID (for example “Swift Otter 47”) or, if you turn on “Show my name”,
+          your first name and last initial (for example “Alex K.”)
+        </li>
+        <li>A color, your UID, solving times, points, number of days and streaks, and the time a result was reached</li>
       </ul>
-
-      <h2>4. Data Stored Locally on Your Device</h2>
       <p>
-        To provide core game functionality, the App may store data locally on your device, such as:
+        These entries are visible to other signed-in players. When you turn leaderboards off, your public profile
+        and entries are deleted; your private history is kept.
       </p>
+
+      <h2>6. Online Races (Signed-In Players)</h2>
+      <p>
+        Online races run on Firebase Realtime Database. A race room stores its code, the host’s UID, the room
+        status and settings, the puzzle date and the start time. For each player it stores the UID, nickname
+        (as in section 5), color, a random identifier generated by the App on your device to keep one active
+        connection per player, join time, online status and last-seen time, readiness, live positions of the
+        pieces on the board, progress, finish time and whether the player gave up.
+      </p>
+      <p>
+        Any signed-in player who knows the room code can see this information while the room exists, including
+        your opponent. You share room links yourself, using your device’s share function. Rooms are temporary:
+        they are removed when the host leaves or closes them, and inactive rooms are removed by a periodic cleanup.
+      </p>
+      <p>Races against the built-in solver run entirely on your device; nothing is sent to the server.</p>
+
+      <h2>7. Who Processes the Data</h2>
       <ul>
-        <li>Current game progress and puzzle state</li>
-        <li>Unfinished and completed sessions</li>
-        <li>Move history and replay-related data</li>
-        <li>Game settings and preferences</li>
-        <li>Locally cached account/session information required for sign-in</li>
+        <li>
+          <strong>Google Firebase</strong> (Authentication, Cloud Firestore, Realtime Database, App Check) — service
+          provider for the features above:
+          <a href="https://policies.google.com/privacy">Google Privacy Policy</a>,
+          <a href="https://firebase.google.com/support/privacy">Privacy and Security in Firebase</a>.
+        </li>
+        <li><strong>Apple and Google</strong> — as sign-in providers and app integrity services, under their own policies.</li>
+        <li>
+          <strong>GitHub Pages</strong> hosts the web version, this page and room links; GitHub may process technical
+          request data such as IP addresses:
+          <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub Privacy Statement</a>.
+        </li>
       </ul>
-      <p>If you use the App without signing in, this data remains only on your device.</p>
+      <p>We do not sell your data or share it with anyone else, except where required by law.</p>
 
-      <h2>5. Game Progress and Cloud Synchronization</h2>
-      <p>
-        When you sign in, your game progress, session history, and saved puzzle
-        solutions may be stored in the cloud and associated with your account
-        to enable synchronization and restoration across devices, including
-        supported web access.
-      </p>
-      <p>This synchronized data may include:</p>
+      <h2>8. Your Choices and Deleting Data</h2>
       <ul>
-        <li>Gameplay progress and puzzle history</li>
-        <li>Saved sessions</li>
-        <li>Saved puzzle solutions</li>
-        <li>User settings and preferences</li>
-        <li>Technical account identifiers needed for synchronization</li>
-      </ul>
-
-      <p>
-        You may optionally choose to make certain game progress information visible
-        to other players. This information is shared only with your consent, and
-        you can disable public visibility in the App's settings.
-      </p>
-
-      <h2>6. Third-Party Services</h2>
-      <p>
-        The App uses <strong>Firebase</strong>, a service provided by Google, for
-        authentication and data synchronization.
-      </p>
-      <p>
-        Firebase may process and store data required to provide these services,
-        including authentication data and synchronized gameplay/session data.
-      </p>
-      <p>
-        Google's Privacy Policy is available at:
-        <a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>
-      </p>
-      <p>The App does <strong>not</strong> use:</p>
-      <ul>
-        <li>Advertising networks</li>
-        <li>Third-party analytics or tracking SDKs</li>
-        <li>Third-party crash reporting tools, unless added in a future version and disclosed here</li>
-      </ul>
-
-      <h2>7. Children's Privacy</h2>
-      <p>
-        The App is intended for a general audience and is not specifically directed to children.
-        We do not knowingly collect personal data from children beyond what is necessary to provide
-        optional account functionality chosen by the user.
-      </p>
-      <p>
-        If you believe that personal data of a child has been provided through the App inappropriately,
-        please contact us so we can review and address the issue.
-      </p>
-
-      <h2>8. Your Rights and Control</h2>
-      <p>You can use the App without signing in and keep your gameplay data only on your device.</p>
-      <p>If you choose to sign in:</p>
-      <ul>
-        <li>You can delete your account and associated data directly in the App</li>
-        <li>You can stop using synchronization features at any time by signing out</li>
-        <li>You can remove locally stored data by deleting the App or clearing its data from your device</li>
+        <li>Use the App without an account; your data then stays on your device.</li>
+        <li>Sign out at any time to stop synchronization on that device.</li>
+        <li>Turn leaderboards and “Show my name” off in Settings → Account &amp; Sync.</li>
+        <li>
+          Delete your account in Settings → Account &amp; Sync → Delete account. This deletes your synchronized data
+          in Cloud Firestore, your leaderboard profile and entries, and your sign-in account, and clears local data
+          on that device. Records in race rooms are not removed by this step; they are removed when the room is
+          closed or cleaned up.
+        </li>
+        <li>Remove local data by deleting the App or clearing its data.</li>
+        <li>You can also contact us to request access to or deletion of your data.</li>
       </ul>
 
       <h2>9. Data Retention</h2>
       <p>Locally stored data remains on your device until you remove it.</p>
       <p>
-        Account-related and synchronized data is retained for as long as needed to provide
-        the account and synchronization features, unless you delete your account or request deletion
-        through the available in-app functionality.
+        Account and synchronized data is kept while your account exists and is deleted when you delete your
+        account (section 8). Leaderboard data is kept while leaderboards are turned on. Race rooms are temporary
+        (section 6).
       </p>
 
-      <h2>10. Changes to This Privacy Policy</h2>
+      <h2>10. Children’s Privacy</h2>
       <p>
-        We may update this Privacy Policy from time to time, for example if the App's
-        functionality changes or if new services are integrated. Any changes will be published
-        on this page with an updated "Last updated" date.
+        The App is intended for a general audience and is not directed to children. If you believe that a child
+        has provided personal data through an account, please contact us and we will help remove it.
       </p>
 
-      <h2>11. Contact Us</h2>
+      <h2>11. Changes to This Privacy Policy</h2>
       <p>
-        If you have any questions or concerns about this Privacy Policy or the way the App handles data,
-        you can contact us at:
+        We may update this Privacy Policy when the App’s features or the services it uses change. Any changes
+        will be published on this page with an updated “Last updated” date.
       </p>
+
+      <h2>12. Contact Us</h2>
+      <p>If you have any questions about this Privacy Policy or the way the App handles data, contact us:</p>
       <p>
-        Developer: <strong>Anton Ombodi</strong><br />
+        Provided by: <strong>Anton Ombodi</strong><br />
         Email: <a href="mailto:p.ombodi@gmail.com">p.ombodi@gmail.com</a>
       </p>
     </section>
