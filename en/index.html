@@ -189,7 +189,7 @@
         App: <strong>Caesar Puzzle Calendar</strong><br />
         Platform: <strong>Android and web</strong><br />
         Developer: <strong>Peter Ombodi</strong><br />
-        Last updated: <strong>December 1, 2026</strong>
+        Last updated: <strong>December 14, 2026</strong>
       </p>
 
       <p>
@@ -210,7 +210,7 @@
 
       <h2>2. Without an Account</h2>
       <ul>
-        <li>Puzzle sessions, move history, solutions found, help used and settings are stored only on your device.</li>
+        <li>Puzzle sessions, move history, solutions found, help used and settings are stored locally: in the App on your device or in the site's data in your browser profile.</li>
         <li>
           To protect our cloud services from abuse, the App uses Firebase App Check, which asks the platform to
           confirm that requests come from a genuine copy of the App (Google Play Integrity on Android, Apple App Attest / DeviceCheck on iOS, reCAPTCHA Enterprise in the web version). These services may process
@@ -238,8 +238,24 @@
       <p>
         When you are signed in, your sessions, puzzle configurations, solutions found, solution counts and the
         times you first used help are stored in Cloud Firestore (Firebase) under your UID, together with technical
-        timestamps. This data is private: only your account can read or change it. It is used to restore your
-        progress and keep it in sync across your devices and the web version.
+        timestamps. This game data is private: only your account can read or change it. It is used to restore your
+        progress and keep it in sync across your devices and the web version. The separate service record described
+        in section 9 has different access rules.
+      </p>
+      <p>
+        After deleting your game account, you can keep the history on your device and continue playing offline.
+        In the web version, local history is stored in this site's storage in your browser profile; tabs in that
+        profile may share the same storage.
+      </p>
+      <p>
+        If you later sign in while this retained history is present, the App asks whether to upload it to the
+        account you are signing in with, delete the local history, or cancel sign-in and keep the history.
+        Uploading retained history requires your explicit choice. This choice concerns history kept from a
+        previous account; it does not mean two profiles are automatically merged.
+      </p>
+      <p>
+        To keep retained history separate from other accounts and finish an interrupted action, the App stores
+        the previous profile's identifier and your choices locally.
       </p>
 
       <h2>5. Leaderboards (Optional, Off by Default)</h2>
@@ -267,8 +283,9 @@
       <p>
         Any signed-in player who knows the room code can see this information while the room exists, including
         your opponent. You share room links yourself, using your device’s share function. Rooms are temporary:
-        while a room is in the lobby, it is removed when the host leaves; a room whose race has started stays until
-        it is removed by a daily automatic cleanup of inactive rooms.
+        while a room is in the lobby, it is removed when the host leaves; a room whose race has started may stay
+        until inactive-room cleanup succeeds. Cleanup is scheduled daily, but this does not guarantee removal on
+        the next run or within a fixed time after account deletion.
       </p>
       <p>Races against the built-in solver run entirely on your device; nothing is sent to the server.</p>
 
@@ -290,26 +307,75 @@
       <p>We do not sell your data or share it with anyone else, except where required by law.</p>
 
       <h2>8. Your Choices and Deleting Data</h2>
+      <p>
+        The local-history choices in sections 4 and 8 describe version 1.14.11 (build 59). Older builds may clear
+        local history automatically when you delete an account.
+      </p>
       <ul>
-        <li>Use the App without an account; your data then stays on your device.</li>
-        <li>Sign out at any time to stop synchronization on that device.</li>
+        <li>Use the App without an account to play locally.</li>
+        <li>Sign out at any time to stop synchronization on that device. Signing out does not delete your game account or its cloud data, and leaves local history in place.</li>
         <li>Turn leaderboards and “Show my name” off in Settings → Account &amp; Sync.</li>
         <li>
-          Delete your account in Settings → Account &amp; Sync → Delete account. This deletes your synchronized data
-          in Cloud Firestore, your leaderboard profile and entries, and your sign-in account, and clears local data
-          on that device. Records in race rooms are not removed by this step; they are removed together with the
-          room (section 6).
+          Delete your game account in Settings → Account &amp; Sync → Delete account. You will be asked to confirm
+          your identity again. Successful deletion removes your synchronized game data in Cloud Firestore, public
+          profile and leaderboard entries, and Firebase Authentication account with its linked sign-in methods.
+          Your Apple and Google accounts themselves are not deleted. Race-room records and the service record
+          are exceptions described in sections 6 and 9. If deletion is interrupted, some cloud data may already
+          have been removed; follow the App's instructions to retry.
         </li>
-        <li>Remove local data by deleting the App or clearing its data.</li>
+        <li>
+          By default, game history stays on the device where you delete the account. To remove it too, select
+          “Also delete my game history on this device” in the deletion dialog. You can keep it and play offline.
+        </li>
+        <li>
+          On another device, once the App confirms the account was deleted, it stops synchronization, ends that
+          session and offers to keep or delete that device's history. Dismissing the question does not erase it.
+          An offline device may learn about the deletion later. A lost session alone does not confirm account
+          deletion, so sign-out may be shown instead; an immediate sign-out or a deletion question on every
+          device is not guaranteed.
+        </li>
+        <li>
+          If Sign in with Apple is linked to your game account, including when Google is also linked, you can
+          complete deletion with Apple access revocation in the iOS app. This deletion is not supported on Web or Android.
+          If iOS is unavailable, email <a href="mailto:p.ombodi@gmail.com">p.ombodi@gmail.com</a> to request deletion.
+          This restriction does not apply to accounts linked only to Google.
+        </li>
+        <li>
+          Race-room records are not removed as part of account deletion; they are removed with the room as
+          described in section 6. Removal is not guaranteed on the next daily cleanup run.
+        </li>
+        <li>Remove local data by deleting the App or clearing its data. In the web version, clear this site's data in your browser; this affects the site's storage in that browser profile.</li>
         <li>You can also contact us to request access to or deletion of your data.</li>
       </ul>
 
       <h2>9. Data Retention</h2>
-      <p>Locally stored data remains on your device until you remove it.</p>
       <p>
-        Account and synchronized data is kept while your account exists and is deleted when you delete your
-        account (section 8). Leaderboard data is kept while leaderboards are turned on. Race rooms are temporary
-        (section 6).
+        History you keep after account deletion remains on your device until you choose to upload or delete it,
+        or clear the App's data.
+        Kept history and the local profile identifiers and choices described in section 4 may remain after
+        account deletion.
+      </p>
+      <p>
+        Account and synchronized game data are kept while your account exists and are removed on successful
+        account deletion (section 8). Leaderboard data is removed when you turn leaderboards off or successfully
+        delete the account. Temporary race-room records are handled separately (section 6).
+      </p>
+      <p>
+        When cloud cleanup starts during an account-deletion attempt, the App creates a service record in Cloud
+        Firestore containing the account identifier (UID) and the end time of a protection period. It contains
+        no name, email or game data. This record can remain even if the attempt is interrupted.
+      </p>
+      <p>
+        The record is used to temporarily prevent other devices from recreating deleted cloud data and to help
+        the App ask what to do with previous history when you switch accounts. Protection normally lasts about
+        a day from the start of the attempt; another attempt may extend it. The end of protection does not delete
+        the record. Automatic cleanup of this record is not configured in the current implementation, and there
+        is no fixed period for deleting it.
+      </p>
+      <p>
+        The access rules for this version allow a signed-in user who knows an account's UID to request that
+        individual service record, but not to browse a list of records. This does not give access to private
+        game data described in section 4.
       </p>
 
       <h2>10. Children’s Privacy</h2>
